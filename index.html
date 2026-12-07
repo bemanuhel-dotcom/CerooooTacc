@@ -334,7 +334,7 @@
           </h1>
 
           <p class="text-base sm:text-lg text-sagebrand-700/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            En <strong>CeroTACC</strong> no trabajamos con stock de mostrador: cada pieza se prepara especialmente cuando hacés tu reserva en nuestro taller de <strong>Dr. Florenza 315</strong>. Elegí entre nuestro <strong>pan de molde</strong>, <strong>empanadas fritas u horneadas (½ docena o docena)</strong> y <strong>chipá tradicional por ½ kg</strong>.
+            En <strong>CeroTACC</strong> no trabajamos con stock de mostrador: cada pieza se prepara especialmente cuando hacés tu reserva en nuestro taller de <strong>Dr. Florenza 315</strong>. Elegí entre nuestro <strong>pan de molde</strong>, <strong>empanadas fritas u horneadas (Carne, Jamón y Queso o Surtidas)</strong> y <strong>chipá tradicional por ½ kg</strong>.
           </p>
 
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
@@ -431,7 +431,7 @@
           Tocá para descubrir nuestra carta Sin Gluten
         </h2>
         <p class="text-sm sm:text-base text-sagebrand-700">
-          Preparamos cada encargo fresco en <strong>Dr. Florenza 315</strong> (no tenemos venta al paso sin reserva). Abrí el menú para ver opciones, elegir gustos, cantidades (6 o 12 empanadas) y calcular tu pedido.
+          Preparamos cada encargo fresco en <strong>Dr. Florenza 315</strong> (no tenemos venta al paso sin reserva). Abrí el menú para ver opciones, elegir gustos (Carne, Jamón y Queso o Surtidas) y calcular tu pedido.
         </p>
         <div class="pt-2">
           <button onclick="revealMenuAndScroll('todos')" class="inline-flex items-center gap-3 bg-gradient-to-r from-rosebrand-500 to-rosebrand-600 hover:from-rosebrand-600 hover:to-rosebrand-700 text-white font-bold px-8 py-4 rounded-full shadow-rose transition-all transform hover:scale-105 active:scale-95">
@@ -554,7 +554,7 @@
         <figcaption class="p-4 flex-1 flex flex-col justify-between">
           <div>
             <h3 class="font-serif text-lg font-bold text-sagebrand-800">Empanadas Horneadas</h3>
-            <p class="text-xs text-sagebrand-600 mt-1">Doradas al horno, rellenas de Carne o Jamón y Queso (6 o 12 u.).</p>
+            <p class="text-xs text-sagebrand-600 mt-1">Doradas al horno, de Carne, Jamón y Queso o Surtidas (mín. 3 c/u).</p>
           </div>
           <button onclick="revealMenuAndScroll('empanadas')" class="mt-3 text-xs font-bold text-sagebrand-600 hover:text-sagebrand-700 text-left">
             Encargar horneadas →
@@ -585,7 +585,7 @@
         <figcaption class="p-4 flex-1 flex flex-col justify-between">
           <div>
             <h3 class="font-serif text-lg font-bold text-sagebrand-800">Empanadas Fritas</h3>
-            <p class="text-xs text-sagebrand-600 mt-1">Súper crocantes y sequitas, de Carne o Jamón y Queso (6 o 12 u.).</p>
+            <p class="text-xs text-sagebrand-600 mt-1">Súper crocantes y sequitas, de Carne, Jamón y Queso o Surtidas.</p>
           </div>
           <button onclick="revealMenuAndScroll('empanadas')" class="mt-3 text-xs font-bold text-rosebrand-600 hover:text-rosebrand-700 text-left">
             Encargar fritas →
@@ -705,7 +705,7 @@
           <span class="text-rosebrand-500 text-xl font-normal transition-transform">+</span>
         </button>
         <div class="faq-body hidden px-5 pb-4 text-sm text-sagebrand-600">
-          El <strong>Pan de Molde</strong> se vende por pieza entera (~350 g) a <strong>$6.000</strong>. Las <strong>Empanadas Fritas u Horneadas</strong> (de Carne o Jamón y Queso) se pueden pedir por <strong>media docena (6 unidades) a $6.000</strong> o por <strong>docena (12 unidades) a $10.000</strong>. El <strong>Chipá Tradicional</strong> se vende por bandeja de <strong>½ kg (500 g)</strong> a <strong>$7.000</strong>.
+          El <strong>Pan de Molde</strong> se vende por pieza entera (~350 g) a <strong>$6.000</strong>. Las <strong>Empanadas Fritas u Horneadas</strong> se pueden pedir por <strong>media docena (6 u.) a $6.000</strong> o por <strong>docena (12 u.) a $10.000</strong>, en gusto <strong>Carne</strong>, <strong>Jamón y Queso</strong> o <strong>Surtidas</strong> (siempre con un mínimo de 3 unidades por sabor, por ejemplo 3 de carne y 3 de jamón y queso en media docena). El <strong>Chipá Tradicional</strong> se vende por bandeja de <strong>½ kg (500 g)</strong> a <strong>$7.000</strong>.
         </div>
       </div>
 
@@ -847,15 +847,15 @@
         unit: 'Media docena (6 u.) o Docena (12 u.)',
         price: 6000,
         packOptions: [
-          { id: '6', label: '½ Docena (6 u.)', shortLabel: '6 unidades', price: 6000 },
-          { id: '12', label: 'Docena (12 u.)', shortLabel: '12 unidades', price: 10000 }
+          { id: '6', label: '½ Docena (6 u.)', shortLabel: '6 u.', price: 6000 },
+          { id: '12', label: 'Docena (12 u.)', shortLabel: '12 u.', price: 10000 }
         ],
         badge: 'Crocantes y Doradas',
         accent: 'sage',
-        flavors: ['Carne', 'Jamón y Queso'],
-        shortDesc: 'Masa casera libre de gluten bien crocante por fuera y jugosa por dentro. Elegí relleno y cantidad (6 o 12 unidades).',
+        flavors: ['Carne', 'Jamón y Queso', 'Surtidas'],
+        shortDesc: 'Masa casera libre de gluten bien crocante por fuera y jugosa por dentro. Elegí Carne, Jamón y Queso o Surtidas (mínimo 3 de cada gusto).',
         ingredients: 'Masa artesanal Sin TACC (harina de arroz, almidón de maíz, fécula de mandioca, goma xántica, huevo y grasa/aceite), fritas en aceite limpio exclusivo Sin TACC.',
-        tip: 'Podés pedir de Carne, de Jamón y Queso, o surtidas mitad y mitad.'
+        tip: 'En media docena surtida van 3 de Carne y 3 de Jamón y Queso. En docena surtida podés elegir 6 y 6, 9 y 3 o 3 y 9.'
       },
       {
         id: 'emp-horneadas',
@@ -865,15 +865,15 @@
         unit: 'Media docena (6 u.) o Docena (12 u.)',
         price: 6000,
         packOptions: [
-          { id: '6', label: '½ Docena (6 u.)', shortLabel: '6 unidades', price: 6000 },
-          { id: '12', label: 'Docena (12 u.)', shortLabel: '12 unidades', price: 10000 }
+          { id: '6', label: '½ Docena (6 u.)', shortLabel: '6 u.', price: 6000 },
+          { id: '12', label: 'Docena (12 u.)', shortLabel: '12 u.', price: 10000 }
         ],
         badge: 'Al Horno Dorado',
         accent: 'rose',
-        flavors: ['Carne', 'Jamón y Queso'],
-        shortDesc: 'Masa tierna y dorada al horno, libre de gluten. Elegí relleno de Carne o Jamón y Queso en presentación de 6 o 12 unidades.',
+        flavors: ['Carne', 'Jamón y Queso', 'Surtidas'],
+        shortDesc: 'Masa tierna y dorada al horno, libre de gluten. Elegí Carne, Jamón y Queso o Surtidas (mínimo 3 de cada gusto).',
         ingredients: 'Masa casera Sin TACC pincelada con doradura, rellena con carne suave condimentada o abundante jamón cocido y muzzarella certificada.',
-        tip: 'Ideales para calentar 6 minutos en horno medio y disfrutar recién salidas.'
+        tip: 'En media docena surtida van 3 de Carne y 3 de Jamón y Queso. Ideales para calentar 6 minutos en horno medio.'
       },
       {
         id: 'chipa-tradicional',
@@ -890,6 +890,12 @@
       }
     ];
 
+    const assortedSplits12 = [
+      { id: '6c-6jyq', label: '6 Carne + 6 Jamón y Queso' },
+      { id: '9c-3jyq', label: '9 Carne + 3 Jamón y Queso' },
+      { id: '3c-9jyq', label: '3 Carne + 9 Jamón y Queso' }
+    ];
+
     let isMenuRevealed = false;
     let currentCategory = 'todos';
     let cart = [];
@@ -900,6 +906,10 @@
     const selectedPacks = {
       'emp-fritas': '6',
       'emp-horneadas': '6'
+    };
+    const selectedSplits = {
+      'emp-fritas': '6c-6jyq',
+      'emp-horneadas': '6c-6jyq'
     };
 
     function formatPrice(value) {
@@ -913,8 +923,26 @@
         const packId = selectedPacks[item.id] || item.packOptions[0].id;
         activePack = item.packOptions.find(p => p.id === packId) || item.packOptions[0];
       }
+
+      let flavorDetail = activeFlavor;
+      let splitKey = 'std';
+
+      if (activeFlavor === 'Surtidas' && activePack) {
+        if (activePack.id === '6') {
+          flavorDetail = 'Surtidas (3 Carne + 3 Jamón y Queso)';
+          splitKey = '3c-3jyq';
+        } else {
+          const spId = selectedSplits[item.id] || '6c-6jyq';
+          const spObj = assortedSplits12.find(s => s.id === spId) || assortedSplits12[0];
+          flavorDetail = `Surtidas (${spObj.label})`;
+          splitKey = spObj.id;
+        }
+      }
+
       return {
         flavor: activeFlavor,
+        flavorDetail,
+        splitKey,
         pack: activePack,
         price: activePack ? activePack.price : item.price,
         unit: activePack ? activePack.label : item.unit
@@ -962,379 +990,4 @@
       renderMenu();
     }
 
-    function selectPack(itemId, packId) {
-      selectedPacks[itemId] = packId;
-      renderMenu();
-    }
-
-    function filterCategory(category) {
-      currentCategory = category;
-
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        const isActive = btn.dataset.cat === category;
-        if (isActive) {
-          btn.className = 'cat-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-sagebrand-600 text-white shadow-sm';
-        } else {
-          btn.className = 'cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-sagebrand-700 border border-sagebrand-200 hover:border-rosebrand-300';
-        }
-      });
-
-      renderMenu();
-    }
-
-    function renderMenu() {
-      const grid = document.getElementById('menuGrid');
-      const filtered = currentCategory === 'todos'
-        ? menuItems
-        : menuItems.filter(item => item.category === currentCategory);
-
-      grid.innerHTML = filtered.map(item => {
-        const isRose = item.accent === 'rose';
-        const badgeClass = isRose
-          ? 'bg-rosebrand-100 text-rosebrand-700 border-rosebrand-200'
-          : 'bg-sagebrand-100 text-sagebrand-700 border-sagebrand-200';
-        const btnClass = isRose
-          ? 'bg-rosebrand-500 hover:bg-rosebrand-600 text-white'
-          : 'bg-sagebrand-600 hover:bg-sagebrand-700 text-white';
-
-        const sel = getItemSelection(item);
-
-        const packSelectorHTML = item.packOptions ? `
-          <div class="mb-3.5">
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-sagebrand-600 mb-1.5">Elegí cantidad:</span>
-            <div class="grid grid-cols-2 gap-2">
-              ${item.packOptions.map(pk => {
-                const selected = sel.pack && sel.pack.id === pk.id;
-                return `
-                  <button
-                    type="button"
-                    onclick="selectPack('${item.id}', '${pk.id}')"
-                    class="py-2 px-2.5 rounded-xl text-xs font-bold border transition-all text-center ${
-                      selected
-                        ? 'bg-rosebrand-500 text-white border-rosebrand-500 shadow-xs'
-                        : 'bg-cream text-sagebrand-700 border-sagebrand-200 hover:border-rosebrand-300'
-                    }">
-                    <span class="block">${selected ? '✓ ' : ''}${pk.label}</span>
-                    <span class="block text-[11px] ${selected ? 'text-rosebrand-100' : 'text-rosebrand-600'}">${formatPrice(pk.price)}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        ` : '';
-
-        const flavorSelectorHTML = item.flavors ? `
-          <div class="mb-4">
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-sagebrand-600 mb-1.5">Elegí el relleno:</span>
-            <div class="flex gap-2">
-              ${item.flavors.map(fl => {
-                const selected = sel.flavor === fl;
-                return `
-                  <button
-                    type="button"
-                    onclick="selectFlavor('${item.id}', '${fl}')"
-                    class="flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
-                      selected
-                        ? 'bg-sagebrand-600 text-white border-sagebrand-600 shadow-xs'
-                        : 'bg-cream text-sagebrand-700 border-sagebrand-200 hover:border-rosebrand-300'
-                    }">
-                    ${selected ? '✓ ' : ''}${fl}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        ` : '';
-
-        const buttonDetail = [
-          sel.pack ? sel.pack.shortLabel : '',
-          sel.flavor ? sel.flavor : ''
-        ].filter(Boolean).join(' · ');
-
-        return `
-          <article class="animate-reveal group rounded-3xl bg-white border border-rosebrand-200/80 hover:border-xmasgold-500 p-6 shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-4">
-                <div class="w-14 h-14 rounded-2xl ${isRose ? 'bg-rosebrand-50 border-rosebrand-200' : 'bg-sagebrand-50 border-sagebrand-200'} border flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
-                  ${item.emoji}
-                </div>
-                <div class="flex flex-col items-end gap-1.5">
-                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">
-                    ${item.badge}
-                  </span>
-                  <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-sagebrand-600">
-                    <span class="w-1.5 h-1.5 rounded-full bg-sagebrand-500"></span>
-                    Sin TACC
-                  </span>
-                </div>
-              </div>
-
-              <h3 class="font-serif text-xl font-bold text-sagebrand-800 leading-snug mb-1">
-                ${item.name}
-              </h3>
-              <p class="text-xs font-semibold text-rosebrand-600 mb-3">${sel.unit}</p>
-              <p class="text-sm text-sagebrand-700/90 leading-relaxed mb-4">
-                ${item.shortDesc}
-              </p>
-
-              ${packSelectorHTML}
-              ${flavorSelectorHTML}
-            </div>
-
-            <div class="pt-4 border-t border-rosebrand-100 space-y-3">
-              <div class="flex items-center justify-between">
-                <div>
-                  <span class="block text-[10px] uppercase tracking-wider text-sagebrand-500 font-semibold">Precio seleccionado</span>
-                  <span class="text-xl font-extrabold text-sagebrand-800">${formatPrice(sel.price)}</span>
-                </div>
-                <button onclick="openModal('${item.id}')" class="text-xs font-semibold text-sagebrand-600 hover:text-rosebrand-600 underline underline-offset-4">
-                  Ingredientes
-                </button>
-              </div>
-
-              <button onclick="addToCart('${item.id}')" class="w-full py-3 px-4 rounded-2xl ${btnClass} font-semibold text-sm transition-all active:scale-95 flex items-center justify-center gap-2 shadow-xs">
-                <span>🎁 + Sumar${buttonDetail ? ' (' + buttonDetail + ')' : ' al Pedido'}</span>
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function openModal(id) {
-      const item = menuItems.find(p => p.id === id);
-      if (!item) return;
-
-      const sel = getItemSelection(item);
-      const modal = document.getElementById('productModal');
-      const content = document.getElementById('modalContent');
-      const detailLabel = [sel.pack ? sel.pack.shortLabel : '', sel.flavor || ''].filter(Boolean).join(' · ');
-
-      content.innerHTML = `
-        <div class="space-y-4">
-          <div class="flex items-center gap-3">
-            <span class="text-4xl">${item.emoji}</span>
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-rosebrand-600">100% Sin TACC · Elaboración por Pedido</span>
-              <h3 class="font-serif text-2xl font-bold text-sagebrand-800">${item.name}</h3>
-            </div>
-          </div>
-          <p class="text-sm text-sagebrand-700 leading-relaxed">${item.shortDesc}</p>
-          <div class="p-4 rounded-2xl bg-sagebrand-50 border border-sagebrand-200 space-y-1">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-sagebrand-700">Ingredientes certificados</h4>
-            <p class="text-xs sm:text-sm text-sagebrand-700">${item.ingredients}</p>
-          </div>
-          <div class="p-4 rounded-2xl bg-rosebrand-50 border border-rosebrand-200 space-y-1">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-rosebrand-700">Conservación y tip de consumo</h4>
-            <p class="text-xs sm:text-sm text-rosebrand-800">${item.tip}</p>
-          </div>
-          <div class="pt-2 flex items-center justify-between gap-4">
-            <div>
-              <span class="block text-xs text-sagebrand-600">${sel.unit}</span>
-              <span class="text-2xl font-extrabold text-sagebrand-800">${formatPrice(sel.price)}</span>
-            </div>
-            <button onclick="addToCart('${item.id}'); closeModal();" class="px-6 py-3 rounded-2xl bg-rosebrand-500 hover:bg-rosebrand-600 text-white font-bold text-sm shadow-rose">
-              Agregar${detailLabel ? ' (' + detailLabel + ')' : ''}
-            </button>
-          </div>
-        </div>
-      `;
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('productModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function addToCart(id) {
-      const item = menuItems.find(p => p.id === id);
-      if (!item) return;
-
-      const sel = getItemSelection(item);
-      const packKey = sel.pack ? sel.pack.id : 'std';
-      const flavorKey = sel.flavor || 'std';
-      const cartKey = `${id}__${packKey}__${flavorKey}`;
-      const displayName = sel.flavor ? `${item.name} · ${sel.flavor}` : item.name;
-
-      const existing = cart.find(c => c.cartKey === cartKey);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          cartKey,
-          id: item.id,
-          name: displayName,
-          unit: sel.unit,
-          price: sel.price,
-          emoji: item.emoji,
-          qty: 1
-        });
-      }
-
-      updateCartUI();
-      triggerSantaFlight();
-      showToast(`🎅 Agregado: ${displayName} (${sel.unit})`);
-    }
-
-    function changeQty(cartKey, delta) {
-      const idx = cart.findIndex(c => c.cartKey === cartKey);
-      if (idx === -1) return;
-
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const badge = document.getElementById('cartBadge');
-      const container = document.getElementById('cartItemsContainer');
-      const totalEl = document.getElementById('cartTotal');
-      const floatingBar = document.getElementById('floatingBar');
-      const floatingCount = document.getElementById('floatingCount');
-      const floatingTotal = document.getElementById('floatingTotal');
-
-      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
-      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
-
-      badge.textContent = totalQty;
-      totalEl.textContent = formatPrice(totalAmount);
-
-      if (totalQty > 0) {
-        floatingBar.classList.remove('hidden');
-        floatingCount.textContent = `${totalQty} ${totalQty === 1 ? 'ítem' : 'ítems'}`;
-        floatingTotal.textContent = formatPrice(totalAmount);
-      } else {
-        floatingBar.classList.add('hidden');
-      }
-
-      if (cart.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-10 px-4 rounded-2xl bg-white border border-dashed border-sagebrand-200">
-            <p class="text-3xl mb-2">🎄</p>
-            <p class="text-sm font-semibold text-sagebrand-700">Todavía no agregaste productos</p>
-            <p class="text-xs text-sagebrand-500 mt-1">Explorá el menú Sin TACC y sumá tus favoritos para reservar tu pedido.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = cart.map(item => `
-        <div class="p-3.5 rounded-2xl bg-white border border-rosebrand-200 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <span class="text-2xl">${item.emoji}</span>
-            <div>
-              <h4 class="text-xs sm:text-sm font-bold text-sagebrand-800 leading-tight">${item.name}</h4>
-              <span class="text-[11px] text-sagebrand-600">${item.unit} · ${formatPrice(item.price)} c/u</span>
-            </div>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="changeQty('${item.cartKey}', -1)" class="w-7 h-7 rounded-full bg-rosebrand-100 hover:bg-rosebrand-200 text-rosebrand-700 font-bold text-sm">−</button>
-            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
-            <button onclick="changeQty('${item.cartKey}', 1)" class="w-7 h-7 rounded-full bg-sagebrand-100 hover:bg-sagebrand-200 text-sagebrand-700 font-bold text-sm">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function toggleCart(open) {
-      const drawer = document.getElementById('cartDrawer');
-      if (open) {
-        drawer.classList.remove('hidden');
-      } else {
-        drawer.classList.add('hidden');
-      }
-    }
-
-    function buildOrderText() {
-      const name = document.getElementById('customerName').value.trim() || 'Cliente';
-      const date = document.getElementById('deliveryDate').value || 'A coordinar';
-      const mode = document.getElementById('deliveryMode').value;
-      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
-
-      const lines = cart.map(item => `• ${item.qty}x ${item.name} (${item.unit}) — ${formatPrice(item.price * item.qty)}`);
-
-      return [
-        `Hola *CeroTACC*! Quiero hacer el siguiente pedido *100% Sin TACC*:`,
-        ``,
-        ...lines,
-        ``,
-        `*Total estimado:* ${formatPrice(total)}`,
-        `*Nombre:* ${name}`,
-        `*Fecha deseada:* ${date}`,
-        `*Modalidad:* ${mode}`,
-        `*Taller:* Dr. Florenza 315`
-      ].join('\n');
-    }
-
-    function sendWhatsAppOrder() {
-      if (cart.length === 0) {
-        showToast('Agregá al menos un producto antes de enviar el pedido');
-        return;
-      }
-      const text = encodeURIComponent(buildOrderText());
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
-    }
-
-    function copyOrderSummary() {
-      if (cart.length === 0) {
-        showToast('Tu pedido está vacío');
-        return;
-      }
-      navigator.clipboard.writeText(buildOrderText()).then(() => {
-        showToast('Resumen copiado al portapapeles');
-      });
-    }
-
-    function toggleFaq(btn) {
-      const body = btn.nextElementSibling;
-      const icon = btn.querySelector('span:last-child');
-      const isHidden = body.classList.contains('hidden');
-      body.classList.toggle('hidden');
-      icon.textContent = isHidden ? '−' : '+';
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2400);
-    }
-
-    function initSnow() {
-      const container = document.getElementById('snowContainer');
-      const flakes = ['❄', '✦', '❅', '✨'];
-      for (let i = 0; i < 16; i++) {
-        const flake = document.createElement('span');
-        flake.className = 'snowflake';
-        flake.textContent = flakes[i % flakes.length];
-        flake.style.left = Math.random() * 98 + 'vw';
-        flake.style.fontSize = (10 + Math.random() * 10) + 'px';
-        flake.style.animationDuration = (9 + Math.random() * 10) + 's';
-        flake.style.animationDelay = (Math.random() * 8) + 's';
-        container.appendChild(flake);
-      }
-    }
-
-    (function initDate() {
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      const iso = tomorrow.toISOString().split('T')[0];
-      const dateInput = document.getElementById('deliveryDate');
-      dateInput.min = iso;
-      dateInput.value = iso;
-      updateCartUI();
-      initSnow();
-    })();
-  </script>
-</body>
-</html>
+    function selectPack(itemId, pack
