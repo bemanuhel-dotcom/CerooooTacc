@@ -990,4 +990,425 @@
       renderMenu();
     }
 
-    function selectPack(itemId, pack
+    function selectPack(itemId, packId) {
+      selectedPacks[itemId] = packId;
+      renderMenu();
+    }
+
+    function selectSplit(itemId, splitId) {
+      selectedSplits[itemId] = splitId;
+      renderMenu();
+    }
+
+    function filterCategory(category) {
+      currentCategory = category;
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isActive = btn.dataset.cat === category;
+        if (isActive) {
+          btn.className = 'cat-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-sagebrand-600 text-white shadow-sm';
+        } else {
+          btn.className = 'cat-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-sagebrand-700 border border-sagebrand-200 hover:border-rosebrand-300';
+        }
+      });
+
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = currentCategory === 'todos'
+        ? menuItems
+        : menuItems.filter(item => item.category === currentCategory);
+
+      grid.innerHTML = filtered.map(item => {
+        const isRose = item.accent === 'rose';
+        const badgeClass = isRose
+          ? 'bg-rosebrand-100 text-rosebrand-700 border-rosebrand-200'
+          : 'bg-sagebrand-100 text-sagebrand-700 border-sagebrand-200';
+        const btnClass = isRose
+          ? 'bg-rosebrand-500 hover:bg-rosebrand-600 text-white'
+          : 'bg-sagebrand-600 hover:bg-sagebrand-700 text-white';
+
+        const sel = getItemSelection(item);
+
+        const packSelectorHTML = item.packOptions ? `
+          <div class="mb-3.5">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-sagebrand-600 mb-1.5">1. Elegí cantidad:</span>
+            <div class="grid grid-cols-2 gap-2">
+              ${item.packOptions.map(pk => {
+                const selected = sel.pack && sel.pack.id === pk.id;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectPack('${item.id}', '${pk.id}')"
+                    class="py-2 px-2.5 rounded-xl text-xs font-bold border transition-all text-center ${
+                      selected
+                        ? 'bg-rosebrand-500 text-white border-rosebrand-500 shadow-xs'
+                        : 'bg-cream text-sagebrand-700 border-sagebrand-200 hover:border-rosebrand-300'
+                    }">
+                    <span class="block">${selected ? '✓ ' : ''}${pk.label}</span>
+                    <span class="block text-[11px] ${selected ? 'text-rosebrand-100' : 'text-rosebrand-600'}">${formatPrice(pk.price)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        let assortedBreakdownHTML = '';
+        if (sel.flavor === 'Surtidas' && sel.pack) {
+          if (sel.pack.id === '6') {
+            assortedBreakdownHTML = `
+              <div class="mt-2 p-2.5 rounded-xl bg-xmasgold-100/80 border border-xmasgold-300 text-xs text-sagebrand-800 flex items-center justify-between">
+                <span class="font-semibold">🥟 Combinación incluida (mín. 3 c/u):</span>
+                <span class="font-extrabold text-rosebrand-700">3 Carne + 3 J&amp;Q</span>
+              </div>
+            `;
+          } else {
+            const currentSplit = selectedSplits[item.id] || '6c-6jyq';
+            assortedBreakdownHTML = `
+              <div class="mt-2 p-2.5 rounded-xl bg-xmasgold-100/80 border border-xmasgold-300 space-y-1.5">
+                <span class="block text-[11px] font-bold text-sagebrand-800">Elegí combinación (mínimo 3 de cada gusto):</span>
+                <div class="grid grid-cols-1 gap-1.5">
+                  ${assortedSplits12.map(sp => {
+                    const active = currentSplit === sp.id;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectSplit('${item.id}', '${sp.id}')"
+                        class="w-full py-1.5 px-2.5 rounded-lg text-[11px] font-bold border text-left transition-all ${
+                          active
+                            ? 'bg-sagebrand-700 text-white border-sagebrand-700'
+                            : 'bg-white text-sagebrand-700 border-sagebrand-200 hover:border-rosebrand-300'
+                        }">
+                        ${active ? '✓ ' : ''}${sp.label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        const flavorSelectorHTML = item.flavors ? `
+          <div class="mb-4">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-sagebrand-600 mb-1.5">2. Elegí el relleno:</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              ${item.flavors.map(fl => {
+                const selected = sel.flavor === fl;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectFlavor('${item.id}', '${fl}')"
+                    class="py-2 px-2 rounded-xl text-[11px] font-bold border transition-all text-center leading-tight ${
+                      selected
+                        ? 'bg-sagebrand-600 text-white border-sagebrand-600 shadow-xs'
+                        : 'bg-cream text-sagebrand-700 border-sagebrand-200 hover:border-rosebrand-300'
+                    }">
+                    ${selected ? '✓ ' : ''}${fl}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${assortedBreakdownHTML}
+          </div>
+        ` : '';
+
+        const shortFlavorLabel = sel.flavor === 'Surtidas'
+          ? (sel.pack && sel.pack.id === '6' ? '3 Carne + 3 J&Q' : 'Surtidas')
+          : sel.flavor;
+
+        const buttonDetail = [
+          sel.pack ? sel.pack.shortLabel : '',
+          shortFlavorLabel || ''
+        ].filter(Boolean).join(' · ');
+
+        return `
+          <article class="animate-reveal group rounded-3xl bg-white border border-rosebrand-200/80 hover:border-xmasgold-500 p-6 shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-14 h-14 rounded-2xl ${isRose ? 'bg-rosebrand-50 border-rosebrand-200' : 'bg-sagebrand-50 border-sagebrand-200'} border flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
+                  ${item.emoji}
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                    ${item.badge}
+                  </span>
+                  <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-sagebrand-600">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sagebrand-500"></span>
+                    Sin TACC
+                  </span>
+                </div>
+              </div>
+
+              <h3 class="font-serif text-xl font-bold text-sagebrand-800 leading-snug mb-1">
+                ${item.name}
+              </h3>
+              <p class="text-xs font-semibold text-rosebrand-600 mb-3">${sel.unit}</p>
+              <p class="text-sm text-sagebrand-700/90 leading-relaxed mb-4">
+                ${item.shortDesc}
+              </p>
+
+              ${packSelectorHTML}
+              ${flavorSelectorHTML}
+            </div>
+
+            <div class="pt-4 border-t border-rosebrand-100 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-sagebrand-500 font-semibold">Precio seleccionado</span>
+                  <span class="text-xl font-extrabold text-sagebrand-800">${formatPrice(sel.price)}</span>
+                </div>
+                <button onclick="openModal('${item.id}')" class="text-xs font-semibold text-sagebrand-600 hover:text-rosebrand-600 underline underline-offset-4">
+                  Ingredientes
+                </button>
+              </div>
+
+              <button onclick="addToCart('${item.id}')" class="w-full py-3 px-4 rounded-2xl ${btnClass} font-semibold text-sm transition-all active:scale-95 flex items-center justify-center gap-2 shadow-xs">
+                <span>🎁 + Sumar${buttonDetail ? ' (' + buttonDetail + ')' : ' al Pedido'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(id) {
+      const item = menuItems.find(p => p.id === id);
+      if (!item) return;
+
+      const sel = getItemSelection(item);
+      const modal = document.getElementById('productModal');
+      const content = document.getElementById('modalContent');
+      const detailLabel = [sel.pack ? sel.pack.shortLabel : '', sel.flavorDetail || ''].filter(Boolean).join(' · ');
+
+      content.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="text-4xl">${item.emoji}</span>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-rosebrand-600">100% Sin TACC · Elaboración por Pedido</span>
+              <h3 class="font-serif text-2xl font-bold text-sagebrand-800">${item.name}</h3>
+            </div>
+          </div>
+          <p class="text-sm text-sagebrand-700 leading-relaxed">${item.shortDesc}</p>
+          <div class="p-4 rounded-2xl bg-sagebrand-50 border border-sagebrand-200 space-y-1">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-sagebrand-700">Ingredientes certificados</h4>
+            <p class="text-xs sm:text-sm text-sagebrand-700">${item.ingredients}</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rosebrand-50 border border-rosebrand-200 space-y-1">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-rosebrand-700">Conservación y tip de consumo</h4>
+            <p class="text-xs sm:text-sm text-rosebrand-800">${item.tip}</p>
+          </div>
+          <div class="pt-2 flex items-center justify-between gap-4">
+            <div>
+              <span class="block text-xs text-sagebrand-600">${sel.unit}</span>
+              <span class="text-2xl font-extrabold text-sagebrand-800">${formatPrice(sel.price)}</span>
+            </div>
+            <button onclick="addToCart('${item.id}'); closeModal();" class="px-6 py-3 rounded-2xl bg-rosebrand-500 hover:bg-rosebrand-600 text-white font-bold text-sm shadow-rose">
+              Agregar${detailLabel ? ' (' + detailLabel + ')' : ''}
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(p => p.id === id);
+      if (!item) return;
+
+      const sel = getItemSelection(item);
+      const packKey = sel.pack ? sel.pack.id : 'std';
+      const flavorKey = sel.flavor || 'std';
+      const cartKey = `${id}__${packKey}__${flavorKey}__${sel.splitKey}`;
+      const displayName = sel.flavorDetail ? `${item.name} · ${sel.flavorDetail}` : item.name;
+
+      const existing = cart.find(c => c.cartKey === cartKey);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          cartKey,
+          id: item.id,
+          name: displayName,
+          unit: sel.unit,
+          price: sel.price,
+          emoji: item.emoji,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      triggerSantaFlight();
+      showToast(`🎅 Agregado: ${displayName} (${sel.unit})`);
+    }
+
+    function changeQty(cartKey, delta) {
+      const idx = cart.findIndex(c => c.cartKey === cartKey);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const totalEl = document.getElementById('cartTotal');
+      const floatingBar = document.getElementById('floatingBar');
+      const floatingCount = document.getElementById('floatingCount');
+      const floatingTotal = document.getElementById('floatingTotal');
+
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = formatPrice(totalAmount);
+
+      if (totalQty > 0) {
+        floatingBar.classList.remove('hidden');
+        floatingCount.textContent = `${totalQty} ${totalQty === 1 ? 'ítem' : 'ítems'}`;
+        floatingTotal.textContent = formatPrice(totalAmount);
+      } else {
+        floatingBar.classList.add('hidden');
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-2xl bg-white border border-dashed border-sagebrand-200">
+            <p class="text-3xl mb-2">🎄</p>
+            <p class="text-sm font-semibold text-sagebrand-700">Todavía no agregaste productos</p>
+            <p class="text-xs text-sagebrand-500 mt-1">Explorá el menú Sin TACC y sumá tus favoritos para reservar tu pedido.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="p-3.5 rounded-2xl bg-white border border-rosebrand-200 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${item.emoji}</span>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-sagebrand-800 leading-tight">${item.name}</h4>
+              <span class="text-[11px] text-sagebrand-600">${item.unit} · ${formatPrice(item.price)} c/u</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty('${item.cartKey}', -1)" class="w-7 h-7 rounded-full bg-rosebrand-100 hover:bg-rosebrand-200 text-rosebrand-700 font-bold text-sm">−</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty('${item.cartKey}', 1)" class="w-7 h-7 rounded-full bg-sagebrand-100 hover:bg-sagebrand-200 text-sagebrand-700 font-bold text-sm">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function buildOrderText() {
+      const name = document.getElementById('customerName').value.trim() || 'Cliente';
+      const date = document.getElementById('deliveryDate').value || 'A coordinar';
+      const mode = document.getElementById('deliveryMode').value;
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      const lines = cart.map(item => `• ${item.qty}x ${item.name} (${item.unit}) — ${formatPrice(item.price * item.qty)}`);
+
+      return [
+        `Hola *CeroTACC*! Quiero hacer el siguiente pedido *100% Sin TACC*:`,
+        ``,
+        ...lines,
+        ``,
+        `*Total estimado:* ${formatPrice(total)}`,
+        `*Nombre:* ${name}`,
+        `*Fecha deseada:* ${date}`,
+        `*Modalidad:* ${mode}`,
+        `*Taller:* Dr. Florenza 315`
+      ].join('\n');
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        showToast('Agregá al menos un producto antes de enviar el pedido');
+        return;
+      }
+      const text = encodeURIComponent(buildOrderText());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) {
+        showToast('Tu pedido está vacío');
+        return;
+      }
+      navigator.clipboard.writeText(buildOrderText()).then(() => {
+        showToast('Resumen copiado al portapapeles');
+      });
+    }
+
+    function toggleFaq(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('span:last-child');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function initSnow() {
+      const container = document.getElementById('snowContainer');
+      const flakes = ['❄', '✦', '❅', '✨'];
+      for (let i = 0; i < 16; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = flakes[i % flakes.length];
+        flake.style.left = Math.random() * 98 + 'vw';
+        flake.style.fontSize = (10 + Math.random() * 10) + 'px';
+        flake.style.animationDuration = (9 + Math.random() * 10) + 's';
+        flake.style.animationDelay = (Math.random() * 8) + 's';
+        container.appendChild(flake);
+      }
+    }
+
+    (function initDate() {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const iso = tomorrow.toISOString().split('T')[0];
+      const dateInput = document.getElementById('deliveryDate');
+      dateInput.min = iso;
+      dateInput.value = iso;
+      updateCartUI();
+      initSnow();
+    })();
+  </script>
+</body>
+</html>
