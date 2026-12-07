@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CeroTACC — Panadería & Rotisería Sin Gluten por Pedidos</title>
+  <title>CeroTACC — Panadería & Rotisería Sin Gluten · Edición Navidad</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,6 +34,12 @@
               700: '#2A5743',
               800: '#214536',
             },
+            xmasgold: {
+              100: '#FEF6DC',
+              300: '#F7D469',
+              500: '#D99B26',
+              700: '#9C6B10',
+            },
             cream: '#FFFDFB',
           },
           fontFamily: {
@@ -43,6 +49,7 @@
           boxShadow: {
             soft: '0 18px 40px -15px rgba(53, 110, 84, 0.14)',
             rose: '0 14px 32px -10px rgba(232, 74, 116, 0.25)',
+            gold: '0 10px 28px -8px rgba(217, 155, 38, 0.35)',
           }
         }
       }
@@ -68,25 +75,177 @@
       background-size: 28px 28px;
       background-position: 0 0, 14px 14px;
     }
+
+    /* Guirnalda de luces navideñas */
+    .xmas-lights-bar {
+      position: relative;
+      width: 100%;
+      height: 26px;
+      overflow: hidden;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+    }
+    .xmas-lights-bar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 7px;
+      border-bottom: 2px solid #2A5743;
+      border-radius: 0 0 50% 50%;
+    }
+    .bulb {
+      position: relative;
+      width: 10px;
+      height: 15px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-top: 5px;
+      animation: glowBulb 1.8s infinite alternate ease-in-out;
+    }
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 2.5px;
+      width: 5px;
+      height: 4px;
+      background: #214536;
+      border-radius: 2px;
+    }
+    .bulb:nth-child(4n+1) {
+      background: #E84A74;
+      box-shadow: 0 2px 10px 2px rgba(232, 74, 116, 0.75);
+      animation-delay: 0s;
+    }
+    .bulb:nth-child(4n+2) {
+      background: #F7D469;
+      box-shadow: 0 2px 10px 2px rgba(247, 212, 105, 0.85);
+      animation-delay: 0.45s;
+    }
+    .bulb:nth-child(4n+3) {
+      background: #498A6B;
+      box-shadow: 0 2px 10px 2px rgba(73, 138, 107, 0.75);
+      animation-delay: 0.9s;
+    }
+    .bulb:nth-child(4n+4) {
+      background: #FF6B6B;
+      box-shadow: 0 2px 10px 2px rgba(255, 107, 107, 0.75);
+      animation-delay: 1.35s;
+    }
+    @keyframes glowBulb {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* Trineo de Papá Noel y renos volando */
+    @keyframes santaFlyLoop {
+      0% {
+        transform: translateX(-115%) translateY(8px) rotate(-3deg);
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateX(45vw) translateY(-10px) rotate(2deg);
+      }
+      92% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(115vw) translateY(4px) rotate(-2deg);
+        opacity: 0;
+      }
+    }
+    .santa-carousel {
+      animation: santaFlyLoop 18s linear infinite;
+    }
+
+    /* Transición rápida de Papá Noel y renos al interactuar */
+    @keyframes santaBurst {
+      0% {
+        transform: translateX(-120%) translateY(0px) scale(0.95);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateX(45vw) translateY(-14px) scale(1.05);
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(120vw) translateY(0px) scale(0.95);
+        opacity: 0;
+      }
+    }
+    .santa-burst-active {
+      animation: santaBurst 2.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+
+    /* Copos de nieve suaves */
+    @keyframes snowFall {
+      0% {
+        transform: translateY(-10vh) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% {
+        transform: translateY(105vh) translateX(25px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    .snowflake {
+      position: fixed;
+      top: -5vh;
+      color: #FDA4BA;
+      user-select: none;
+      pointer-events: none;
+      z-index: 30;
+      animation: snowFall linear infinite;
+    }
   </style>
 </head>
-<body class="bg-cream text-sagebrand-800 font-sans antialiased selection:bg-rosebrand-200 selection:text-sagebrand-800">
+<body class="bg-cream text-sagebrand-800 font-sans antialiased selection:bg-rosebrand-200 selection:text-sagebrand-800 overflow-x-hidden">
+
+  <!-- Contenedor de nieve sutil -->
+  <div id="snowContainer" aria-hidden="true"></div>
+
+  <!-- Banner de transición festiva con Renos y Papá Noel al hacer clic -->
+  <div id="santaTransitionOverlay" class="fixed top-24 left-0 w-full pointer-events-none z-50 hidden">
+    <div id="santaBurstRunner" class="inline-flex items-center gap-2 bg-white/95 backdrop-blur-md border-2 border-xmasgold-300 shadow-gold px-4 py-2 rounded-full">
+      <span class="text-2xl">🦌</span>
+      <span class="text-2xl">🦌</span>
+      <span class="text-2xl">🛷</span>
+      <span class="text-2xl">🎅</span>
+      <span class="text-xs font-extrabold text-rosebrand-600 tracking-wide uppercase pl-1">¡Felices Fiestas Sin TACC!</span>
+      <span class="text-base">✨</span>
+    </div>
+  </div>
 
   <!-- Barra superior de aviso por encargos -->
-  <div class="bg-gradient-to-r from-sagebrand-700 via-sagebrand-600 to-rosebrand-600 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide shadow-sm">
+  <div class="bg-gradient-to-r from-sagebrand-700 via-rosebrand-600 to-sagebrand-700 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide shadow-sm">
     <span class="inline-flex items-center gap-2 flex-wrap justify-center">
-      <span class="inline-block w-2 h-2 rounded-full bg-rosebrand-200 animate-ping"></span>
-      <span><strong>100% Sin Gluten · CeroTACC</strong> — Elaboración artesanal <strong>únicamente por pedidos</strong> (mín. 24 hs)</span>
+      <span>🎄</span>
+      <span><strong>Especial Fiestas · 100% Sin Gluten · CeroTACC</strong> — Elaboración artesanal <strong>únicamente por pedidos</strong> (mín. 24 hs)</span>
       <span class="hidden sm:inline opacity-70">|</span>
-      <span class="text-rosebrand-100 font-semibold">Taller: Dr. Florenza 315 · Concordia</span>
+      <span class="text-xmasgold-100 font-semibold">Taller: Dr. Florenza 315 · Concordia ✨</span>
     </span>
   </div>
 
   <!-- Navegación -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-cream/85 border-b border-rosebrand-200/70">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-cream/90 border-b border-rosebrand-200/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3 flex items-center justify-between gap-4">
-      <a href="#inicio" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rosebrand-100 to-sagebrand-100 border border-rosebrand-300/80 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+      <a href="#inicio" class="flex items-center gap-3 group relative">
+        <span class="absolute -top-2.5 -left-1.5 text-lg -rotate-12 pointer-events-none select-none" aria-hidden="true">🎅</span>
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rosebrand-100 via-xmasgold-100 to-sagebrand-100 border border-rosebrand-300/80 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
           <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sello Sin Gluten">
             <circle cx="32" cy="32" r="27" stroke="#356E54" stroke-width="3.5" fill="#FFF5F7" />
             <path d="M32 48V17" stroke="#356E54" stroke-width="2.8" stroke-linecap="round" />
@@ -123,33 +282,55 @@
           Cómo Pedir
         </a>
         <button id="openCartBtn" onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-rosebrand-500 hover:bg-rosebrand-600 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-rose transition-all active:scale-95">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
+          <span>🎁</span>
           <span>Mi Pedido</span>
           <span id="cartBadge" class="bg-white text-rosebrand-600 font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
         </button>
       </div>
     </div>
+
+    <!-- Guirnalda de luces navideñas -->
+    <div class="xmas-lights-bar" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb hidden sm:inline-block"></span><span class="bulb hidden sm:inline-block"></span>
+      <span class="bulb hidden sm:inline-block"></span><span class="bulb hidden sm:inline-block"></span>
+      <span class="bulb hidden md:inline-block"></span><span class="bulb hidden md:inline-block"></span>
+      <span class="bulb hidden md:inline-block"></span><span class="bulb hidden md:inline-block"></span>
+      <span class="bulb hidden lg:inline-block"></span><span class="bulb hidden lg:inline-block"></span>
+    </div>
   </header>
 
   <!-- Hero Principal -->
   <section id="inicio" class="relative overflow-hidden pattern-dots pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-rosebrand-200/60">
+    <!-- Trineo de Papá Noel y renos recorriendo el cielo -->
+    <div class="w-full overflow-hidden pointer-events-none mb-4" aria-hidden="true">
+      <div class="santa-carousel inline-flex items-center gap-1.5 text-xl sm:text-2xl opacity-90">
+        <span>✨</span>
+        <span>🦌</span>
+        <span>🦌</span>
+        <span>🛷</span>
+        <span>🎅</span>
+        <span class="text-xs font-bold bg-white/85 text-sagebrand-700 px-2.5 py-0.5 rounded-full border border-xmasgold-300 shadow-xs">
+          ¡Reservá tu mesa navideña Sin Gluten!
+        </span>
+      </div>
+    </div>
+
     <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-rosebrand-200/45 blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-sagebrand-200/50 blur-3xl pointer-events-none"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-rosebrand-300 shadow-sm text-xs sm:text-sm font-semibold text-rosebrand-700">
-            <span class="w-2.5 h-2.5 rounded-full bg-sagebrand-500"></span>
-            <span>Producción 100% por Encargo · Dr. Florenza 315</span>
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-xmasgold-300 shadow-sm text-xs sm:text-sm font-semibold text-rosebrand-700">
+            <span>🎄</span>
+            <span>Edición Navideña · Producción 100% por Encargo · Dr. Florenza 315</span>
           </div>
 
           <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-sagebrand-800 leading-[1.1]">
-            Sabor casero, <span class="italic text-rosebrand-500">libre de gluten</span> y recién horneado para vos.
+            Sabor casero, <span class="italic text-rosebrand-500">libre de gluten</span> y recién horneado para estas Fiestas.
           </h1>
 
           <p class="text-base sm:text-lg text-sagebrand-700/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
@@ -158,7 +339,7 @@
 
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
             <button id="heroRevealBtn" onclick="revealMenuAndScroll('todos')" class="w-full sm:w-auto group inline-flex items-center justify-center gap-3 bg-sagebrand-600 hover:bg-sagebrand-700 text-white font-semibold px-7 py-4 rounded-2xl shadow-soft transition-all duration-300 hover:-translate-y-0.5">
-              <span>Descubrir el Menú Interactivo</span>
+              <span>🎅 Descubrir el Menú Interactivo</span>
               <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
@@ -166,7 +347,7 @@
             </button>
 
             <a href="#galeria" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/90 hover:bg-rosebrand-50 text-rosebrand-700 border border-rosebrand-300 font-semibold px-6 py-4 rounded-2xl transition-colors">
-              <span>Ver fotos reales</span>
+              <span>✨ Ver fotos reales</span>
             </a>
           </div>
 
@@ -179,16 +360,19 @@
               <span class="block text-lg font-bold text-sagebrand-600">24–48 hs</span>
               <span class="text-[11px] sm:text-xs font-medium text-sagebrand-700">Anticipación</span>
             </div>
-            <div class="bg-white/85 backdrop-blur-sm border border-rosebrand-200 rounded-2xl p-3 text-center">
-              <span class="block text-lg font-bold text-rosebrand-600">Fresco</span>
+            <div class="bg-white/85 backdrop-blur-sm border border-xmasgold-300 rounded-2xl p-3 text-center">
+              <span class="block text-lg font-bold text-xmasgold-700">Fresco</span>
               <span class="text-[11px] sm:text-xs font-medium text-sagebrand-700">Hecho a pedido</span>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-md bg-white/90 backdrop-blur-md rounded-[2rem] p-7 sm:p-8 border-2 border-rosebrand-200 shadow-soft text-center">
-            <div class="w-28 h-28 mx-auto mb-5 rounded-full bg-gradient-to-br from-rosebrand-50 via-white to-sagebrand-50 border-2 border-sagebrand-500 flex flex-col items-center justify-center shadow-md animate-float">
+          <div class="relative w-full max-w-md bg-white/95 backdrop-blur-md rounded-[2rem] p-7 sm:p-8 border-2 border-xmasgold-300 shadow-soft text-center">
+            <span class="absolute -top-4 -right-3 text-3xl rotate-12 select-none" aria-hidden="true">🎄</span>
+            <span class="absolute -bottom-3 -left-3 text-2xl -rotate-12 select-none" aria-hidden="true">🎁</span>
+
+            <div class="w-28 h-28 mx-auto mb-5 rounded-full bg-gradient-to-br from-rosebrand-50 via-xmasgold-100 to-sagebrand-50 border-2 border-sagebrand-500 flex flex-col items-center justify-center shadow-md animate-float">
               <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="32" cy="32" r="28" stroke="#356E54" stroke-width="3" />
                 <path d="M32 49V16" stroke="#356E54" stroke-width="2.6" stroke-linecap="round" />
@@ -204,7 +388,7 @@
             </div>
 
             <span class="inline-block px-3 py-1 rounded-full bg-rosebrand-100 text-rosebrand-700 text-xs font-bold uppercase tracking-wider mb-2">
-              Carta Interactiva CeroTACC
+              ✨ Carta Navideña CeroTACC
             </span>
             <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sagebrand-800 mb-2">
               ¿Qué vas a encargar hoy?
@@ -238,10 +422,10 @@
 
   <!-- SECCIÓN INTERACTIVA DEL MENÚ -->
   <section id="menu-section" class="py-14 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
-    <div id="menuGate" class="relative rounded-[2rem] bg-gradient-to-br from-rosebrand-100/80 via-white to-sagebrand-100/80 border-2 border-dashed border-rosebrand-300 p-8 sm:p-14 text-center shadow-soft">
+    <div id="menuGate" class="relative rounded-[2rem] bg-gradient-to-br from-rosebrand-100/80 via-xmasgold-100/60 to-sagebrand-100/80 border-2 border-dashed border-xmasgold-500/60 p-8 sm:p-14 text-center shadow-soft">
       <div class="max-w-xl mx-auto space-y-5">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-sagebrand-200 text-sagebrand-700 text-xs font-bold uppercase tracking-wider">
-          <span>✨ Carta Exclusiva Bajo Pedido</span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-xmasgold-300 text-sagebrand-700 text-xs font-bold uppercase tracking-wider">
+          <span>🎅 Carta Exclusiva Bajo Pedido · Navidad</span>
         </div>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sagebrand-800">
           Tocá para descubrir nuestra carta Sin Gluten
@@ -251,11 +435,7 @@
         </p>
         <div class="pt-2">
           <button onclick="revealMenuAndScroll('todos')" class="inline-flex items-center gap-3 bg-gradient-to-r from-rosebrand-500 to-rosebrand-600 hover:from-rosebrand-600 hover:to-rosebrand-700 text-white font-bold px-8 py-4 rounded-full shadow-rose transition-all transform hover:scale-105 active:scale-95">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
-            <span>Abrir Menú Completo y Precios</span>
+            <span>🦌 Abrir Menú Completo y Precios</span>
           </button>
         </div>
       </div>
@@ -265,7 +445,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-rosebrand-200 pb-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-rosebrand-600 block mb-1">
-            CeroTACC · 100% Libre de Gluten
+            🎄 CeroTACC · 100% Libre de Gluten
           </span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sagebrand-800">
             Menú Artesanal por Encargo
@@ -309,7 +489,7 @@
   <section id="galeria" class="py-14 sm:py-18 px-4 sm:px-6 max-w-6xl mx-auto border-t border-rosebrand-200/60">
     <div class="text-center max-w-2xl mx-auto mb-10">
       <span class="inline-block px-3.5 py-1 rounded-full bg-rosebrand-100 text-rosebrand-700 text-xs font-bold uppercase tracking-wider mb-2">
-        Producción Real CeroTACC
+        ✨ Producción Real CeroTACC
       </span>
       <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sagebrand-800">
         Nuestras Elaboraciones Recién Hechas
@@ -343,7 +523,7 @@
         <figcaption class="p-4 flex-1 flex flex-col justify-between">
           <div>
             <h3 class="font-serif text-lg font-bold text-sagebrand-800">Pan de Molde Sin TACC</h3>
-            <p class="text-xs text-sagebrand-600 mt-1">Miga aireada y esponjosa recién salida del horno (~700 g).</p>
+            <p class="text-xs text-sagebrand-600 mt-1">Miga aireada y esponjosa recién salida del horno (~350 g).</p>
           </div>
           <button onclick="revealMenuAndScroll('pan')" class="mt-3 text-xs font-bold text-rosebrand-600 hover:text-rosebrand-700 text-left">
             Encargar pan →
@@ -455,7 +635,8 @@
   <section id="garantia" class="py-14 bg-gradient-to-b from-sagebrand-50/80 to-rosebrand-50/60 border-y border-rosebrand-200/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-8 items-center">
       <div class="md:col-span-4 flex justify-center">
-        <div class="w-44 h-44 rounded-3xl bg-white border-2 border-sagebrand-400 shadow-soft flex flex-col items-center justify-center p-4 text-center">
+        <div class="w-44 h-44 rounded-3xl bg-white border-2 border-sagebrand-400 shadow-soft flex flex-col items-center justify-center p-4 text-center relative">
+          <span class="absolute -top-3 -right-3 text-2xl">🎄</span>
           <svg class="w-24 h-24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="32" cy="32" r="28" stroke="#356E54" stroke-width="3" />
             <path d="M32 49V16" stroke="#356E54" stroke-width="2.6" stroke-linecap="round" />
@@ -514,7 +695,7 @@
           <span class="text-rosebrand-500 text-xl font-normal transition-transform">+</span>
         </button>
         <div class="faq-body hidden px-5 pb-4 text-sm text-sagebrand-600">
-          Tomamos pedidos con un mínimo de <strong>24 a 48 horas de anticipación</strong> para organizar la molienda, el leudado y el horneado fresco de tu tanda.
+          Tomamos pedidos con un mínimo de <strong>24 a 48 horas de anticipación</strong> (y reservas anticipadas para Nochebuena y Año Nuevo) para organizar la molienda, el leudado y el horneado fresco de tu tanda.
         </div>
       </div>
 
@@ -524,7 +705,7 @@
           <span class="text-rosebrand-500 text-xl font-normal transition-transform">+</span>
         </button>
         <div class="faq-body hidden px-5 pb-4 text-sm text-sagebrand-600">
-          El <strong>Pan de Molde</strong> se vende por pieza entera (~700 g) a <strong>$6.000</strong>. Las <strong>Empanadas Fritas u Horneadas</strong> (de Carne o Jamón y Queso) se venden por media docena a <strong>$5.000</strong>. El <strong>Chipá Tradicional</strong> se vende por bandeja de <strong>½ kg (500 g)</strong> a <strong>$7.000</strong>.
+          El <strong>Pan de Molde</strong> se vende por pieza entera (~350 g) a <strong>$6.000</strong>. Las <strong>Empanadas Fritas u Horneadas</strong> (de Carne o Jamón y Queso) se venden por media docena a <strong>$5.000</strong>. El <strong>Chipá Tradicional</strong> se vende por bandeja de <strong>½ kg (500 g)</strong> a <strong>$7.000</strong>.
         </div>
       </div>
 
@@ -541,14 +722,14 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-sagebrand-800 text-sagebrand-100 py-10 px-4 sm:px-6">
+  <footer class="bg-sagebrand-800 text-sagebrand-100 py-10 px-4 sm:px-6 relative overflow-hidden">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-rosebrand-500/20 border border-rosebrand-400/40 flex items-center justify-center text-rosebrand-200 font-serif font-bold">
-          C
+        <div class="w-9 h-9 rounded-xl bg-rosebrand-500/20 border border-xmasgold-300/60 flex items-center justify-center text-lg">
+          🎄
         </div>
         <div>
-          <p class="font-serif text-lg font-bold text-white">Cero<span class="text-rosebrand-300">TACC</span></p>
+          <p class="font-serif text-lg font-bold text-white">Cero<span class="text-rosebrand-300">TACC</span> · ¡Felices Fiestas!</p>
           <p class="text-xs text-sagebrand-200">Taller: Dr. Florenza 315 · 100% Libre de Gluten · Solo por pedidos</p>
         </div>
       </div>
@@ -560,12 +741,12 @@
 
   <!-- Barra flotante inferior cuando hay productos en el pedido -->
   <div id="floatingBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[92%] max-w-lg">
-    <button onclick="toggleCart(true)" class="w-full bg-sagebrand-700 hover:bg-sagebrand-800 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-sagebrand-500 flex items-center justify-between transition-all">
+    <button onclick="toggleCart(true)" class="w-full bg-sagebrand-700 hover:bg-sagebrand-800 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-xmasgold-300 flex items-center justify-between transition-all">
       <div class="flex items-center gap-2.5">
         <span id="floatingCount" class="bg-rosebrand-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">0 ítems</span>
-        <span class="text-sm font-semibold">Revisar y enviar mi pedido</span>
+        <span class="text-sm font-semibold">🎅 Revisar y enviar mi pedido</span>
       </div>
-      <span id="floatingTotal" class="font-bold text-rosebrand-200 text-base">$0</span>
+      <span id="floatingTotal" class="font-bold text-xmasgold-300 text-base">$0</span>
     </button>
   </div>
 
@@ -586,14 +767,14 @@
       <div>
         <div class="flex items-center justify-between border-b border-rosebrand-200 pb-4">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-rosebrand-600">Encargo CeroTACC</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-rosebrand-600">🎄 Encargo Navideño CeroTACC</span>
             <h3 class="font-serif text-2xl font-bold text-sagebrand-800">Tu Pedido Sin Gluten</h3>
           </div>
           <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-sagebrand-100 hover:bg-sagebrand-200 text-sagebrand-800 flex items-center justify-center font-bold">✕</button>
         </div>
 
         <div class="mt-4 p-3 rounded-xl bg-rosebrand-50 border border-rosebrand-200 text-xs text-rosebrand-700 flex items-start gap-2">
-          <span class="text-base leading-none">📌</span>
+          <span class="text-base leading-none">🎅</span>
           <span>Recordá que trabajamos <strong>únicamente por pedidos</strong> con 24 a 48 hs de anticipación. Retiro en <strong>Dr. Florenza 315</strong> o envío.</span>
         </div>
 
@@ -626,7 +807,7 @@
         </div>
 
         <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-5 rounded-2xl bg-sagebrand-600 hover:bg-sagebrand-700 text-white font-bold text-sm shadow-soft transition-all flex items-center justify-center gap-2">
-          <span>Enviar Pedido por WhatsApp (+598 094 651 292)</span>
+          <span>🎄 Enviar Pedido por WhatsApp (+598 094 651 292)</span>
         </button>
 
         <button onclick="copyOrderSummary()" class="w-full py-2.5 px-4 rounded-xl bg-rosebrand-100 hover:bg-rosebrand-200 text-rosebrand-700 font-semibold text-xs transition-colors">
@@ -637,7 +818,7 @@
   </div>
 
   <!-- Toast de notificación -->
-  <div id="toast" class="fixed top-20 right-4 z-50 hidden bg-sagebrand-800 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-sagebrand-600">
+  <div id="toast" class="fixed top-24 right-4 z-50 hidden bg-sagebrand-800 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-xmasgold-300">
     Producto agregado a tu pedido
   </div>
 
@@ -650,7 +831,7 @@
         category: 'pan',
         emoji: '🍞',
         name: 'Pan de Molde Artesanal Sin TACC',
-        unit: 'Pieza entera (~700 g)',
+        unit: 'Pieza entera (~350 g)',
         price: 6000,
         badge: 'Clásico del Taller',
         accent: 'rose',
@@ -713,9 +894,20 @@
       return '$' + value.toLocaleString('es-AR');
     }
 
+    function triggerSantaFlight() {
+      const overlay = document.getElementById('santaTransitionOverlay');
+      const runner = document.getElementById('santaBurstRunner');
+      overlay.classList.remove('hidden');
+      runner.classList.remove('santa-burst-active');
+      void runner.offsetWidth;
+      runner.classList.add('santa-burst-active');
+    }
+
     function revealMenuAndScroll(category = 'todos') {
       const gate = document.getElementById('menuGate');
       const content = document.getElementById('menuContent');
+
+      triggerSantaFlight();
 
       if (!isMenuRevealed) {
         gate.classList.add('hidden');
@@ -798,7 +990,7 @@
         ` : '';
 
         return `
-          <article class="animate-reveal group rounded-3xl bg-white border border-rosebrand-200/80 hover:border-sagebrand-400 p-6 shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
+          <article class="animate-reveal group rounded-3xl bg-white border border-rosebrand-200/80 hover:border-xmasgold-500 p-6 shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-3 mb-4">
                 <div class="w-14 h-14 rounded-2xl ${isRose ? 'bg-rosebrand-50 border-rosebrand-200' : 'bg-sagebrand-50 border-sagebrand-200'} border flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
@@ -838,7 +1030,7 @@
               </div>
 
               <button onclick="addToCart('${item.id}')" class="w-full py-3 px-4 rounded-2xl ${btnClass} font-semibold text-sm transition-all active:scale-95 flex items-center justify-center gap-2 shadow-xs">
-                <span>+ Sumar al Pedido${activeFlavor ? ' (' + activeFlavor + ')' : ''}</span>
+                <span>🎁 + Sumar al Pedido${activeFlavor ? ' (' + activeFlavor + ')' : ''}</span>
               </button>
             </div>
           </article>
@@ -918,7 +1110,8 @@
       }
 
       updateCartUI();
-      showToast(`Agregado: ${displayName}`);
+      triggerSantaFlight();
+      showToast(`🎅 Agregado: ${displayName}`);
     }
 
     function changeQty(cartKey, delta) {
@@ -957,7 +1150,7 @@
       if (cart.length === 0) {
         container.innerHTML = `
           <div class="text-center py-10 px-4 rounded-2xl bg-white border border-dashed border-sagebrand-200">
-            <p class="text-3xl mb-2">🧺</p>
+            <p class="text-3xl mb-2">🎄</p>
             <p class="text-sm font-semibold text-sagebrand-700">Todavía no agregaste productos</p>
             <p class="text-xs text-sagebrand-500 mt-1">Explorá el menú Sin TACC y sumá tus favoritos para reservar tu pedido.</p>
           </div>
@@ -1051,6 +1244,21 @@
       }, 2400);
     }
 
+    function initSnow() {
+      const container = document.getElementById('snowContainer');
+      const flakes = ['❄', '✦', '❅', '✨'];
+      for (let i = 0; i < 16; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        flake.textContent = flakes[i % flakes.length];
+        flake.style.left = Math.random() * 98 + 'vw';
+        flake.style.fontSize = (10 + Math.random() * 10) + 'px';
+        flake.style.animationDuration = (9 + Math.random() * 10) + 's';
+        flake.style.animationDelay = (Math.random() * 8) + 's';
+        container.appendChild(flake);
+      }
+    }
+
     (function initDate() {
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
@@ -1059,6 +1267,7 @@
       dateInput.min = iso;
       dateInput.value = iso;
       updateCartUI();
+      initSnow();
     })();
   </script>
 </body>
