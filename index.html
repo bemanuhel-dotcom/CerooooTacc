@@ -334,7 +334,7 @@
           </h1>
 
           <p class="text-base sm:text-lg text-sagebrand-700/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            En <strong>CeroTACC</strong> no trabajamos con stock de mostrador: cada pieza se prepara especialmente cuando hacés tu reserva en nuestro taller de <strong>Dr. Florenza 315</strong>. Elegí entre nuestro <strong>pan de molde</strong>, <strong>empanadas fritas u horneadas (½ docena o docena)</strong> y <strong>chipá tradicional por ½ kg</strong>.
+            En <strong>CeroTACC</strong> no trabajamos con stock de mostrador: cada pieza se prepara especialmente cuando hacés tu reserva en nuestro taller de <strong>Dr. Florenza 315</strong>. Elegí entre nuestro <strong>pan de molde</strong>, <strong>empanadas fritas u horneadas (Carne, Jamón y Queso o Surtidas)</strong> y <strong>chipá tradicional por ½ kg</strong>.
           </p>
 
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
@@ -431,7 +431,7 @@
           Tocá para descubrir nuestra carta Sin Gluten
         </h2>
         <p class="text-sm sm:text-base text-sagebrand-700">
-          Preparamos cada encargo fresco en <strong>Dr. Florenza 315</strong> (no tenemos venta al paso sin reserva). Abrí el menú para ver opciones, elegir gustos, cantidades (6 o 12 empanadas) y calcular tu pedido.
+          Preparamos cada encargo fresco en <strong>Dr. Florenza 315</strong> (no tenemos venta al paso sin reserva). Abrí el menú para ver opciones, elegir gustos (Carne, Jamón y Queso o Surtidas) y calcular tu pedido.
         </p>
         <div class="pt-2">
           <button onclick="revealMenuAndScroll('todos')" class="inline-flex items-center gap-3 bg-gradient-to-r from-rosebrand-500 to-rosebrand-600 hover:from-rosebrand-600 hover:to-rosebrand-700 text-white font-bold px-8 py-4 rounded-full shadow-rose transition-all transform hover:scale-105 active:scale-95">
@@ -554,7 +554,7 @@
         <figcaption class="p-4 flex-1 flex flex-col justify-between">
           <div>
             <h3 class="font-serif text-lg font-bold text-sagebrand-800">Empanadas Horneadas</h3>
-            <p class="text-xs text-sagebrand-600 mt-1">Doradas al horno, rellenas de Carne o Jamón y Queso (6 o 12 u.).</p>
+            <p class="text-xs text-sagebrand-600 mt-1">Doradas al horno, de Carne, Jamón y Queso o Surtidas (mín. 3 c/u).</p>
           </div>
           <button onclick="revealMenuAndScroll('empanadas')" class="mt-3 text-xs font-bold text-sagebrand-600 hover:text-sagebrand-700 text-left">
             Encargar horneadas →
@@ -585,7 +585,7 @@
         <figcaption class="p-4 flex-1 flex flex-col justify-between">
           <div>
             <h3 class="font-serif text-lg font-bold text-sagebrand-800">Empanadas Fritas</h3>
-            <p class="text-xs text-sagebrand-600 mt-1">Súper crocantes y sequitas, de Carne o Jamón y Queso (6 o 12 u.).</p>
+            <p class="text-xs text-sagebrand-600 mt-1">Súper crocantes y sequitas, de Carne, Jamón y Queso o Surtidas.</p>
           </div>
           <button onclick="revealMenuAndScroll('empanadas')" class="mt-3 text-xs font-bold text-rosebrand-600 hover:text-rosebrand-700 text-left">
             Encargar fritas →
@@ -705,7 +705,7 @@
           <span class="text-rosebrand-500 text-xl font-normal transition-transform">+</span>
         </button>
         <div class="faq-body hidden px-5 pb-4 text-sm text-sagebrand-600">
-          El <strong>Pan de Molde</strong> se vende por pieza entera (~350 g) a <strong>$6.000</strong>. Las <strong>Empanadas Fritas u Horneadas</strong> (de Carne o Jamón y Queso) se pueden pedir por <strong>media docena (6 unidades) a $6.000</strong> o por <strong>docena (12 unidades) a $10.000</strong>. El <strong>Chipá Tradicional</strong> se vende por bandeja de <strong>½ kg (500 g)</strong> a <strong>$7.000</strong>.
+          El <strong>Pan de Molde</strong> se vende por pieza entera (~350 g) a <strong>$6.000</strong>. Las <strong>Empanadas Fritas u Horneadas</strong> se pueden pedir por <strong>media docena (6 u.) a $6.000</strong> o por <strong>docena (12 u.) a $10.000</strong>, en gusto <strong>Carne</strong>, <strong>Jamón y Queso</strong> o <strong>Surtidas</strong> (siempre con un mínimo de 3 unidades por sabor, por ejemplo 3 de carne y 3 de jamón y queso en media docena). El <strong>Chipá Tradicional</strong> se vende por bandeja de <strong>½ kg (500 g)</strong> a <strong>$7.000</strong>.
         </div>
       </div>
 
@@ -847,15 +847,15 @@
         unit: 'Media docena (6 u.) o Docena (12 u.)',
         price: 6000,
         packOptions: [
-          { id: '6', label: '½ Docena (6 u.)', shortLabel: '6 unidades', price: 6000 },
-          { id: '12', label: 'Docena (12 u.)', shortLabel: '12 unidades', price: 10000 }
+          { id: '6', label: '½ Docena (6 u.)', shortLabel: '6 u.', price: 6000 },
+          { id: '12', label: 'Docena (12 u.)', shortLabel: '12 u.', price: 10000 }
         ],
         badge: 'Crocantes y Doradas',
         accent: 'sage',
-        flavors: ['Carne', 'Jamón y Queso'],
-        shortDesc: 'Masa casera libre de gluten bien crocante por fuera y jugosa por dentro. Elegí relleno y cantidad (6 o 12 unidades).',
+        flavors: ['Carne', 'Jamón y Queso', 'Surtidas'],
+        shortDesc: 'Masa casera libre de gluten bien crocante por fuera y jugosa por dentro. Elegí Carne, Jamón y Queso o Surtidas (mínimo 3 de cada gusto).',
         ingredients: 'Masa artesanal Sin TACC (harina de arroz, almidón de maíz, fécula de mandioca, goma xántica, huevo y grasa/aceite), fritas en aceite limpio exclusivo Sin TACC.',
-        tip: 'Podés pedir de Carne, de Jamón y Queso, o surtidas mitad y mitad.'
+        tip: 'En media docena surtida van 3 de Carne y 3 de Jamón y Queso. En docena surtida podés elegir 6 y 6, 9 y 3 o 3 y 9.'
       },
       {
         id: 'emp-horneadas',
@@ -865,15 +865,15 @@
         unit: 'Media docena (6 u.) o Docena (12 u.)',
         price: 6000,
         packOptions: [
-          { id: '6', label: '½ Docena (6 u.)', shortLabel: '6 unidades', price: 6000 },
-          { id: '12', label: 'Docena (12 u.)', shortLabel: '12 unidades', price: 10000 }
+          { id: '6', label: '½ Docena (6 u.)', shortLabel: '6 u.', price: 6000 },
+          { id: '12', label: 'Docena (12 u.)', shortLabel: '12 u.', price: 10000 }
         ],
         badge: 'Al Horno Dorado',
         accent: 'rose',
-        flavors: ['Carne', 'Jamón y Queso'],
-        shortDesc: 'Masa tierna y dorada al horno, libre de gluten. Elegí relleno de Carne o Jamón y Queso en presentación de 6 o 12 unidades.',
+        flavors: ['Carne', 'Jamón y Queso', 'Surtidas'],
+        shortDesc: 'Masa tierna y dorada al horno, libre de gluten. Elegí Carne, Jamón y Queso o Surtidas (mínimo 3 de cada gusto).',
         ingredients: 'Masa casera Sin TACC pincelada con doradura, rellena con carne suave condimentada o abundante jamón cocido y muzzarella certificada.',
-        tip: 'Ideales para calentar 6 minutos en horno medio y disfrutar recién salidas.'
+        tip: 'En media docena surtida van 3 de Carne y 3 de Jamón y Queso. Ideales para calentar 6 minutos en horno medio.'
       },
       {
         id: 'chipa-tradicional',
@@ -890,6 +890,12 @@
       }
     ];
 
+    const assortedSplits12 = [
+      { id: '6c-6jyq', label: '6 Carne + 6 Jamón y Queso' },
+      { id: '9c-3jyq', label: '9 Carne + 3 Jamón y Queso' },
+      { id: '3c-9jyq', label: '3 Carne + 9 Jamón y Queso' }
+    ];
+
     let isMenuRevealed = false;
     let currentCategory = 'todos';
     let cart = [];
@@ -900,6 +906,10 @@
     const selectedPacks = {
       'emp-fritas': '6',
       'emp-horneadas': '6'
+    };
+    const selectedSplits = {
+      'emp-fritas': '6c-6jyq',
+      'emp-horneadas': '6c-6jyq'
     };
 
     function formatPrice(value) {
@@ -913,8 +923,26 @@
         const packId = selectedPacks[item.id] || item.packOptions[0].id;
         activePack = item.packOptions.find(p => p.id === packId) || item.packOptions[0];
       }
+
+      let flavorDetail = activeFlavor;
+      let splitKey = 'std';
+
+      if (activeFlavor === 'Surtidas' && activePack) {
+        if (activePack.id === '6') {
+          flavorDetail = 'Surtidas (3 Carne + 3 Jamón y Queso)';
+          splitKey = '3c-3jyq';
+        } else {
+          const spId = selectedSplits[item.id] || '6c-6jyq';
+          const spObj = assortedSplits12.find(s => s.id === spId) || assortedSplits12[0];
+          flavorDetail = `Surtidas (${spObj.label})`;
+          splitKey = spObj.id;
+        }
+      }
+
       return {
         flavor: activeFlavor,
+        flavorDetail,
+        splitKey,
         pack: activePack,
         price: activePack ? activePack.price : item.price,
         unit: activePack ? activePack.label : item.unit
@@ -967,6 +995,11 @@
       renderMenu();
     }
 
+    function selectSplit(itemId, splitId) {
+      selectedSplits[itemId] = splitId;
+      renderMenu();
+    }
+
     function filterCategory(category) {
       currentCategory = category;
 
@@ -1001,7 +1034,7 @@
 
         const packSelectorHTML = item.packOptions ? `
           <div class="mb-3.5">
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-sagebrand-600 mb-1.5">Elegí cantidad:</span>
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-sagebrand-600 mb-1.5">1. Elegí cantidad:</span>
             <div class="grid grid-cols-2 gap-2">
               ${item.packOptions.map(pk => {
                 const selected = sel.pack && sel.pack.id === pk.id;
@@ -1023,17 +1056,53 @@
           </div>
         ` : '';
 
+        let assortedBreakdownHTML = '';
+        if (sel.flavor === 'Surtidas' && sel.pack) {
+          if (sel.pack.id === '6') {
+            assortedBreakdownHTML = `
+              <div class="mt-2 p-2.5 rounded-xl bg-xmasgold-100/80 border border-xmasgold-300 text-xs text-sagebrand-800 flex items-center justify-between">
+                <span class="font-semibold">🥟 Combinación incluida (mín. 3 c/u):</span>
+                <span class="font-extrabold text-rosebrand-700">3 Carne + 3 J&amp;Q</span>
+              </div>
+            `;
+          } else {
+            const currentSplit = selectedSplits[item.id] || '6c-6jyq';
+            assortedBreakdownHTML = `
+              <div class="mt-2 p-2.5 rounded-xl bg-xmasgold-100/80 border border-xmasgold-300 space-y-1.5">
+                <span class="block text-[11px] font-bold text-sagebrand-800">Elegí combinación (mínimo 3 de cada gusto):</span>
+                <div class="grid grid-cols-1 gap-1.5">
+                  ${assortedSplits12.map(sp => {
+                    const active = currentSplit === sp.id;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectSplit('${item.id}', '${sp.id}')"
+                        class="w-full py-1.5 px-2.5 rounded-lg text-[11px] font-bold border text-left transition-all ${
+                          active
+                            ? 'bg-sagebrand-700 text-white border-sagebrand-700'
+                            : 'bg-white text-sagebrand-700 border-sagebrand-200 hover:border-rosebrand-300'
+                        }">
+                        ${active ? '✓ ' : ''}${sp.label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }
+        }
+
         const flavorSelectorHTML = item.flavors ? `
           <div class="mb-4">
-            <span class="block text-[11px] font-bold uppercase tracking-wider text-sagebrand-600 mb-1.5">Elegí el relleno:</span>
-            <div class="flex gap-2">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-sagebrand-600 mb-1.5">2. Elegí el relleno:</span>
+            <div class="grid grid-cols-3 gap-1.5">
               ${item.flavors.map(fl => {
                 const selected = sel.flavor === fl;
                 return `
                   <button
                     type="button"
                     onclick="selectFlavor('${item.id}', '${fl}')"
-                    class="flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition-all ${
+                    class="py-2 px-2 rounded-xl text-[11px] font-bold border transition-all text-center leading-tight ${
                       selected
                         ? 'bg-sagebrand-600 text-white border-sagebrand-600 shadow-xs'
                         : 'bg-cream text-sagebrand-700 border-sagebrand-200 hover:border-rosebrand-300'
@@ -1043,12 +1112,17 @@
                 `;
               }).join('')}
             </div>
+            ${assortedBreakdownHTML}
           </div>
         ` : '';
 
+        const shortFlavorLabel = sel.flavor === 'Surtidas'
+          ? (sel.pack && sel.pack.id === '6' ? '3 Carne + 3 J&Q' : 'Surtidas')
+          : sel.flavor;
+
         const buttonDetail = [
           sel.pack ? sel.pack.shortLabel : '',
-          sel.flavor ? sel.flavor : ''
+          shortFlavorLabel || ''
         ].filter(Boolean).join(' · ');
 
         return `
@@ -1108,7 +1182,7 @@
       const sel = getItemSelection(item);
       const modal = document.getElementById('productModal');
       const content = document.getElementById('modalContent');
-      const detailLabel = [sel.pack ? sel.pack.shortLabel : '', sel.flavor || ''].filter(Boolean).join(' · ');
+      const detailLabel = [sel.pack ? sel.pack.shortLabel : '', sel.flavorDetail || ''].filter(Boolean).join(' · ');
 
       content.innerHTML = `
         <div class="space-y-4">
@@ -1157,8 +1231,8 @@
       const sel = getItemSelection(item);
       const packKey = sel.pack ? sel.pack.id : 'std';
       const flavorKey = sel.flavor || 'std';
-      const cartKey = `${id}__${packKey}__${flavorKey}`;
-      const displayName = sel.flavor ? `${item.name} · ${sel.flavor}` : item.name;
+      const cartKey = `${id}__${packKey}__${flavorKey}__${sel.splitKey}`;
+      const displayName = sel.flavorDetail ? `${item.name} · ${sel.flavorDetail}` : item.name;
 
       const existing = cart.find(c => c.cartKey === cartKey);
       if (existing) {
